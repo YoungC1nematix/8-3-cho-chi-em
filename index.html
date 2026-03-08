@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>8/3 Message</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background-image: url("https://images.unsplash.com/photo-1525310072745-f49212b5ac6d");
+background-size: cover;
+background-position: center;
+background-attachment: fixed;
+color:white;
+text-align:center;
+padding:50px;
+overflow:hidden;
+}
+
+/* overlay for readability */
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.35);
+z-index:-1;
+}
+
+.container{
+background:rgba(0,0,0,0.45);
+display:inline-block;
+padding:40px;
+border-radius:15px;
+}
+
+select,button{
+padding:12px;
+margin:10px;
+font-size:16px;
+border-radius:8px;
+border:none;
+}
+
+button{
+background:#ff4d8d;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff2b6a;
+}
+
+#result{
+margin-top:30px;
+font-size:22px;
+color:#ffe6f0;
+font-weight:bold;
+}
+
+/* shake animation */
+.shake{
+animation:shake 0.5s;
+}
+
+@keyframes shake{
+0%{transform:translateX(0)}
+25%{transform:translateX(-5px)}
+50%{transform:translateX(5px)}
+75%{transform:translateX(-5px)}
+100%{transform:translateX(0)}
+}
+
+/* falling petals */
+.petal{
+position:fixed;
+top:-10px;
+width:15px;
+height:15px;
+background:pink;
+border-radius:50%;
+opacity:0.8;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-10px) rotate(0deg);
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💐 8/3 Checker 💐</h1>
+
+<p>Bạn là:</p>
+
+<select id="gender">
+<option value="girl">Girl</option>
+<option value="boy">Boy</option>
+</select>
+
+<p>Tôi là ai trong mắt bạn:</p>
+
+<select id="person">
+<option>chồng</option>
+<option>người yêu</option>
+<option>mập mờ</option>
+<option>phi công trẻ</option>
+<option>lốp dự phòng</option>
+<option>anh ấy</option>
+<option>không có</option>
+</select>
+
+<br>
+
+<button onclick="check()">Xem kết quả</button>
+
+<p id="result"></p>
+
+</div>
+
+<script>
+
+function createPetal(){
+let petal=document.createElement("div")
+petal.classList.add("petal")
+petal.style.left=Math.random()*100+"vw"
+petal.style.animationDuration=(5+Math.random()*5)+"s"
+petal.style.opacity=Math.random()
+document.body.appendChild(petal)
+setTimeout(()=>{
+petal.remove()
+},10000)
+}
+
+setInterval(createPetal,300)
+
+function firework(){
+confetti({
+particleCount:150,
+spread:120,
+origin:{y:0.6}
+})
+}
+
+function randomFireworks(){
+for(let i=0;i<5;i++){
+setTimeout(()=>{
+confetti({
+particleCount:80,
+spread:100,
+origin:{
+x:Math.random(),
+y:Math.random()*0.6
+}
+})
+},i*400)
+}
+}
+
+function check(){
+
+let gender=document.getElementById("gender").value
+let person=document.getElementById("person").value
+let result=document.getElementById("result")
+
+if(gender=="girl"){
+
+if(["chồng","người yêu","mập mờ","phi công trẻ","anh ấy"].includes(person)){
+result.innerText="Chúc bạn ngày 8/3 vui vẻ, xinh đẹp, rạng rỡ & hạnh phúc bên tôi nhé ❤️"
+}
+else{
+result.innerText="Chúc bạn ngày 8/3 vui vẻ, xinh đẹp, rạng rỡ & hạnh phúc bên tôi nhé 💐"
+}
+
+}
+else{
+
+if(person=="lốp dự phòng"){
+result.innerText="Chúc mừng bạn 😏"
+}
+else{
+result.innerText="Chúc bạn năm sau may mắn hơn 😢"
+}
+
+}
+
+document.body.classList.add("shake")
+firework()
+randomFireworks()
+
+setTimeout(()=>{
+document.body.classList.remove("shake")
+},500)
+
+}
+
+</script>
+
+</body>
+</html>
